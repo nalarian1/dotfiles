@@ -1,0 +1,71 @@
+# hatterkep
+output * bg $HOME/Desktop/hatterkep.jpg fill
+
+# monitor
+output eDP-1 position 0 0
+output * scale 1
+workspace 1 output eDP-1
+
+
+# kepernyokimelo
+exec swayidle -w \
+    timeout 300 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
+    timeout 600 'swaylock -f' \
+    before-sleep 'swaylock -f'
+
+# periferia
+    input * {
+        middle_emulation false
+    }
+
+    input type:touchpad {
+        dwt enabled
+        tap enabled
+        natural_scroll enabled
+        accel_profile "flat"
+        pointer_accel 0.65
+    }
+
+    input type:keyboard {
+	xkb_layout "hu,us"
+	xkb_options "grp:alt_shift_toggle"
+        repeat_delay 450
+        repeat_rate 35
+    }
+
+# szinek
+client.focused #00e5ff #00e5ff #111111 #00e5ff #00e5ff
+client.focused_inactive #4e4e4e #3c3c3c #e6e6e6 #242424 #242424
+client.unfocused        #242424 #1f1f1f #e6e6e6 #242424 #242424
+client.urgent           #a82424 #7a1f1f #e6e6e6 #a82424 #a82424
+
+# keret és rés
+default_border pixel 3
+default_floating_border pixel 3
+
+gaps inner 4
+gaps outer 0
+
+bar {
+  swaybar_command waybar
+}
+
+# vegyes
+xwayland enable
+focus_follows_mouse no
+title_align center
+exec swaync
+exec autotiling
+font pango:"Adwaita Sans" 10
+exec --no-startup-id /usr/bin/gnome-keyring-daemon --start --components=secrets
+exec wlsunset -t 3500
+
+# These lines are useless (or cause problems) on NixOS
+# so they are commented out
+#
+# seat seat0 xcursor_theme phinger-cursors-dark 24
+# exec --no-startup-id /usr/lib/xdg-desktop-portal -r
+#exec sh -c "$HOME/.config/swaync/swaync.sh"
+
+include /etc/sway/config.d/*
+include ./config.d/*.conf
