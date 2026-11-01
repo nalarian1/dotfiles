@@ -9,8 +9,9 @@ workspace 1 output eDP-1
 
 # kepernyokimelo
 exec swayidle -w \
-    timeout 300 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
-    timeout 600 'swaylock -f' \
+    timeout 300 'swaylock -f' \
+    timeout 310 'swaymsg "output * power off"' \
+    resume 'swaymsg "output * power on"' \
     before-sleep 'swaylock -f'
 
 # periferia
@@ -58,6 +59,7 @@ exec swaync
 exec autotiling
 font pango:"Adwaita Sans" 10
 exec --no-startup-id /usr/bin/gnome-keyring-daemon --start --components=secrets
+exec /usr/lib/x86_64-linux-gnu/libexec/polkit-kde-authentication-agent-1
 exec wlsunset -t 3500
 
 # These lines are useless (or cause problems) on NixOS

@@ -1,0 +1,5 @@
+[Default]
+save_dir=$HOME/Pictures/Screenshots
+save_filename_format=%y%m%d_%H%M%S.png
+auto_save=false
+early_exit=true
