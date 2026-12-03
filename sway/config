@@ -35,10 +35,12 @@ exec swayidle -w \
     }
 
 # szinek
-client.focused #00e5ff #00e5ff #111111 #00e5ff #00e5ff
-client.focused_inactive #4e4e4e #3c3c3c #e6e6e6 #242424 #242424
-client.unfocused        #242424 #1f1f1f #e6e6e6 #242424 #242424
-client.urgent           #a82424 #7a1f1f #e6e6e6 #a82424 #a82424
+
+client.focused          #d79921 #282828 #ebdbb2 #d79921 #d79921
+client.focused_inactive #504945 #282828 #a89984 #504945 #504945
+client.unfocused        #3c3836 #282828 #928374 #3c3836 #3c3836
+client.urgent           #cc241d #282828 #ebdbb2 #cc241d #cc241d
+client.background       #282828
 
 # keret és rés
 default_border pixel 3
@@ -56,8 +58,7 @@ xwayland enable
 focus_follows_mouse no
 title_align center
 exec swaync
-exec autotiling
-font pango:"Adwaita Sans" 10
+font pango:"Inter" 10
 exec --no-startup-id /usr/bin/gnome-keyring-daemon --start --components=secrets
 exec /usr/lib/x86_64-linux-gnu/libexec/polkit-kde-authentication-agent-1
 exec wlsunset -t 3500

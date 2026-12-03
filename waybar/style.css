@@ -5,7 +5,7 @@
 @define-color red #ff0000;
 
 * {
-  font-family: "Adwaita Sans", "Font Awesome";
+  font-family: "Inter", "GohuFont 14 Nerd Font", "Adwaita Sans", "Font Awesome";
   font-size: 19px;
 }
 
